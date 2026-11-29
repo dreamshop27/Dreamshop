@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DREAMSHOP | The Unknown</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#080808;
+    color:#f5f5f5;
+    font-family:Inter,Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+header{
+    height:90px;
+    padding:0 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:23px;
+    letter-spacing:6px;
+    font-weight:600;
+    color:#d6b568;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#999;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#d6b568;
+}
+
+.hero{
+    min-height:calc(100vh - 90px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:50px 20px 30px;
+    text-align:center;
+}
+
+.eyebrow{
+    font-size:11px;
+    letter-spacing:5px;
+    color:#b8a16b;
+    margin-bottom:25px;
+}
+
+.headline{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(35px,6vw,65px);
+    font-weight:500;
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+.headline span{
+    color:#d6b568;
+}
+
+.description{
+    max-width:480px;
+    color:#888;
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:45px;
+}
+
+.mystery-card{
+    width:min(380px,90vw);
+    height:350px;
+    border:1px solid rgba(214,181,104,.25);
+    border-radius:15px;
+    background:
+    radial-gradient(ellipse at center,rgba(214,181,104,.09),transparent 65%),
+    linear-gradient(145deg,#151515,#090909);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 80px rgba(0,0,0,.5);
+}
+
+.mystery-card:before{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border:1px solid rgba(214,181,104,.08);
+    border-radius:10px;
+}
+
+.question{
+    font-family:'Playfair Display',serif;
+    font-size:180px;
+    font-weight:400;
+    color:#d6b568;
+    text-shadow:0 0 30px rgba(214,181,104,.25);
+    animation:glow 3s ease-in-out infinite;
+}
+
+@keyframes glow{
+    0%,100%{
+        text-shadow:0 0 20px rgba(214,181,104,.2);
+        transform:scale(1);
+    }
+    50%{
+        text-shadow:0 0 50px rgba(214,181,104,.5);
+        transform:scale(1.03);
+    }
+}
+
+.product-name{
+    margin-top:30px;
+    font-size:11px;
+    letter-spacing:6px;
+    color:#b5b5b5;
+}
+
+.price{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    color:#d6b568;
+    margin-top:14px;
+}
+
+.countdown{
+    display:flex;
+    gap:12px;
+    margin-top:35px;
+}
+
+.time{
+    width:82px;
+    padding:17px 8px;
+    border:1px solid rgba(255,255,255,.1);
+    background:#101010;
+    border-radius:8px;
+}
+
+.time h2{
+    font-size:28px;
+    font-weight:500;
+    color:#d6b568;
+}
+
+.time p{
+    margin-top:8px;
+    font-size:9px;
+    color:#777;
+    letter-spacing:2px;
+}
+
+.launch{
+    margin-top:30px;
+    font-size:11px;
+    letter-spacing:4px;
+    color:#d6b568;
+}
+
+.note{
+    margin-top:22px;
+    color:#666;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+footer{
+    padding:25px;
+    border-top:1px solid rgba(255,255,255,.06);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    color:#555;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+@media(max-width:600px){
+    header{
+        padding:0 5%;
+        height:75px;
+    }
+
+    .logo{
+        font-size:18px;
+        letter-spacing:4px;
+    }
+
+    nav{
+        gap:15px;
+    }
+
+    nav a{
+        font-size:10px;
+        letter-spacing:1px;
+    }
+
+    .mystery-card{
+        height:300px;
+    }
+
+    .question{
+        font-size:145px;
+    }
+
+    .time{
+        width:68px;
+        padding:14px 5px;
+    }
+
+    .time h2{
+        font-size:23px;
+    }
+}
+.stock-label{
+    margin-top:12px;
+    color:#b8a16b;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+.stock-counter{
+    margin-top:25px;
+    padding:18px 30px;
+    border:1px solid rgba(214,181,104,.25);
+    border-radius:10px;
+    background:rgba(214,181,104,.04);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+#stock{
+    font-size:35px;
+    color:#d6b568;
+    font-weight:600;
+}
+
+.stock-text{
+    font-size:10px;
+    letter-spacing:3px;
+    color:#888;
+}
+.notify-btn{
+    margin-top:25px;
+    padding:15px 40px;
+    background:#d6b568;
+    color:#000;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    letter-spacing:3px;
+    cursor:pointer;
+}
+
+.notify-popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.notify-box{
+    width:85%;
+    max-width:400px;
+    padding:35px;
+    background:#111;
+    border:1px solid #d6b568;
+    border-radius:12px;
+    text-align:center;
+    position:relative;
+}
+
+.notify-box h2{
+    color:#d6b568;
+    letter-spacing:3px;
+}
+
+.notify-box p{
+    color:#aaa;
+}
+
+.notify-box input{
+    width:90%;
+    padding:12px;
+    margin:15px 0;
+    background:#222;
+    border:1px solid #555;
+    color:white;
+}
+
+.notify-box button{
+    padding:12px 25px;
+    background:#d6b568;
+    border:none;
+    cursor:pointer;
+}
+
+.close-btn{
+    position:absolute;
+    right:15px;
+    top:10px;
+    color:#d6b568;
+    font-size:28px;
+    cursor:pointer;
+}</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DREAMSHOP</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#mystery">MYSTERY</a>
+    </nav>
+</header>
+
+<main class="hero" id="home">
+
+    <div class="eyebrow">A NEW EXPERIENCE AWAITS</div>
+
+    <h1 class="headline">
+        Not everything<br>
+        is meant to be <span>revealed.</span>
+    </h1>
+
+    <p class="description">
+        One mystery. One moment. One opportunity.
+        Something extraordinary is waiting for you.
+    </p>
+
+    <section class="mystery-card" id="mystery">
+        <div class="question">?</div>
+    </section>
+
+    <div class="product-name">THE UNKNOWN</div>
+
+    <div class="price">₹501</div>
+<div class="stock-label">LIMITED CAMPAIGN — 501 UNITS</div>
+<div class="stock-counter">
+    <span id="stock">501</span>
+    <span class="stock-text">CAMPAIGN UNITS REMAINING</span>
+</div>
+<button class="notify-btn" onclick="openNotify()">
+    NOTIFY ME
+</button>
+
+<div id="notifyPopup" class="notify-popup">
+    <div class="notify-box">
+
+        <span class="close-btn" onclick="closeNotify()">×</span>
+
+        <h2>STAY IN THE UNKNOWN</h2>
+        <p>Get notified when DREAMSHOP launches.</p>
+
+        <form id="notifyForm">
+            <input
+                type="email"
+                id="notifyEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <button type="submit">SUBMIT</button>
+        </form>
+
+        <p id="notifyMessage"></p>
+
+    </div>
+</div>
+</div>
+    <div class="countdown">
+        <div class="time">
+            <h2 id="days">00</h2>
+            <p>DAYS</p>
+        </div>
+
+        <div class="time">
+            <h2 id="hours">00</h2>
+            <p>HOURS</p>
+        </div>
+
+        <div class="time">
+            <h2 id="minutes">00</h2>
+            <p>MINUTES</p>
+        </div>
+
+        <div class="time">
+            <h2 id="seconds">00</h2>
+            <p>SECONDS</p>
+        </div>
+    </div>
+
+    <div class="launch">
+        REVEAL — 01 JANUARY 2027
+    </div>
+
+    <div class="note">
+        The wait is part of the experience.
+    </div>
+
+</main>
+
+<footer>
+    <span>© 2026 DREAMSHOP</span>
+    <span>EXPECT THE UNEXPECTED</span>
+</footer>
+
+<script>
+const launchDate = new Date("2027-01-01T00:00:00+05:30").getTime();
+const endDate = new Date("2027-01-02T00:00:00+05:30").getTime();
+
+// Schedule: time in hours after launch, displayed counter
+const milestones = [
+    [0, 501],
+    [1, 301],
+    [8, 150],
+    [12, 98],
+    [21, 7],
+    [24, 0]
+];
+
+function getScheduledCounter(now) {
+    const elapsedHours = (now - launchDate) / 3600000;
+
+    if (elapsedHours <= 0) return 501;
+    if (elapsedHours >= 24) return 0;
+
+    for (let i = 0; i < milestones.length - 1; i++) {
+        const [startHour, startCount] = milestones[i];
+        const [endHour, endCount] = milestones[i + 1];
+
+        if (elapsedHours >= startHour && elapsedHours < endHour) {
+            const progress =
+                (elapsedHours - startHour) / (endHour - startHour);
+
+            return Math.round(
+                startCount + (endCount - startCount) * progress
+            );
+        }
+    }
+
+    return 0;
+}
+
+function updatePage() {
+    const now = Date.now();
+    const distance = launchDate - now;
+
+    // Countdown
+    if (distance > 0) {
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor((distance / 3600000) % 24);
+        const minutes = Math.floor((distance / 60000) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent =
+            String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent =
+            String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent =
+            String(seconds).padStart(2, "0");
+    } else {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        document.querySelector(".launch").textContent =
+            "THE REVEAL IS HERE";
+    }
+
+    // Campaign schedule display
+    document.getElementById("stock").textContent =
+        getScheduledCounter(now);
+}
+
+updatePage();
+setInterval(updatePage, 1000);
+function openNotify(){
+    document.getElementById("notifyPopup").style.display="flex";
+}
+
+function closeNotify(){
+    document.getElementById("notifyPopup").style.display="none";
+}
+
+const notifyForm = document.getElementById("notifyForm");
+
+notifyForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("notifyEmail").value.trim();
+    const message = document.getElementById("notifyMessage");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.textContent = "Please enter a valid email.";
+        return;
+    }
+
+    message.textContent = "Email format verified successfully!";
+});</script>
+
+</body>
+</html>
